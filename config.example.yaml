@@ -1,0 +1,23 @@
+# Copia este archivo a config.yaml y ajústalo.
+
+github_token_env: GITHUB_TOKEN        # nombre de la variable de entorno con tu token
+anthropic_key_env: ANTHROPIC_API_KEY  # nombre de la variable de entorno con tu API key
+
+output_dir: ./data
+head_size: 100                        # cuántas entradas muestra HEAD.md
+
+# Control de coste: nº máximo de llamadas al LLM POR CICLO (backfill: por ventana
+# de fecha; tail: por cada poll). Súbelo con cuidado, cada llamada tiene coste.
+max_llm_calls_per_cycle: 50
+
+filters:
+  languages: []        # p.ej. ["Python", "Rust"] — vacío = cualquiera
+  topics: []            # p.ej. ["machine-learning", "cli"] — vacío = cualquiera
+  min_stars: 0          # sube esto si quieres reducir mucho el ruido
+
+backfill:
+  until_date: "2024-01-01"   # hasta qué fecha retroceder (ISO, UTC)
+  window_days: 1               # tamaño de cada ventana de búsqueda
+  search_query: "stars:>0"     # query base de Search API; combínalo con tus filtros
+
+poll_interval_seconds: 60      # frecuencia del polling de /events en fase "tail"
